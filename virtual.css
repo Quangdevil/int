@@ -106,3 +106,11 @@
 .country-options p { margin: 8px; color: #647074; font-size: 12px; }
 
 @media(max-width:540px){.country-panel{width:min(88vw,360px)}}
+
+dialog#detailDialog { padding: 22px 28px 28px; }
+.dialog-top { position: sticky; z-index: 2; top: -22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -6px 0 14px; padding: 10px 0 8px; background: var(--card); border-bottom: 1px solid #e8e3d9; }
+.dialog-actions { display: flex; gap: 7px; }
+.dialog-actions button { padding: 7px 10px; border: 1px solid #bfc7c3; border-radius: 999px; background: white; color: var(--green); font-size: 12px; white-space: nowrap; }
+.dialog-actions button:last-child { background: var(--green); border-color: var(--green); color: white; }
+
+@media(max-width:540px){dialog#detailDialog{width:calc(100vw - 32px);padding:18px}.dialog-top{top:-18px;margin:-4px 0 12px}.dialog-actions button{padding:6px 9px}}
