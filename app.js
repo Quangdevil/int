@@ -65,7 +65,7 @@ async function exportXlsx(){
   };
   const type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',blob=new Blob([createZip(files)],{type}),filename=`mvtmdg-${localDate()}.xlsx`,file=new File([blob],filename,{type});
   if(isMobileDevice()&&navigator.share&&navigator.canShare?.({files:[file]})){
-    try{await navigator.share({title:'mvtmdg',files:[file]});setStatus(`Đã chia sẻ ${state.filtered.length} dòng`);return}catch(error){if(error.name==='AbortError'){setStatus('Đã đóng bảng chia sẻ');return}}
+    try{await navigator.share({files:[file]});setStatus(`Đã chia sẻ ${state.filtered.length} dòng`);return}catch(error){if(error.name==='AbortError'){setStatus('Đã đóng bảng chia sẻ');return}}
   }
   downloadFile(blob,filename);setStatus(`Đã tải ${filename} · ${state.filtered.length} dòng`)
 }
