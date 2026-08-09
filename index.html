@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>INT</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="virtual.css">
+</head>
+<body>
+  <header><div><p class="eyebrow">INT · DỮ LIỆU CHINA PORT</p><h1>Danh sách doanh nghiệp kiểm dịch</h1><p class="subtitle">Tìm trên nguồn chính thức, rồi lọc tức thời và sắp xếp cột theo cách của bạn.</p></div><div class="status"><span id="dot"></span><b id="statusText">Sẵn sàng</b><small>scintl.chinaport.gov.cn</small></div></header>
+  <main>
+    <section class="card search-card">
+      <div class="section-title"><div><span>01</span><h2>Điều kiện tìm trên China Port</h2></div><button id="resetBtn" class="ghost">Đặt lại</button></div>
+      <form id="searchForm">
+        <label>Quốc gia / vùng<select id="countryCode" name="countryCode"><option value="">Tất cả quốc gia</option></select></label>
+        <label>Mã đăng ký nước ngoài<input name="overseasOfficialRegNo" placeholder="Ví dụ: TS 647"></label>
+        <label>Mã đăng ký Trung Quốc<input name="chinaRegNo" placeholder="Ví dụ: QVNM..."></label>
+        <label>Tên doanh nghiệp (EN)<input name="corpNameEn" placeholder="Nhập một phần tên"></label>
+        <label>Tên sản phẩm<input name="prodName" placeholder="Tên Anh / Trung"></label>
+        <label>Trạng thái<select name="regState"><option value="">Tất cả</option><option value="1">Còn hiệu lực</option><option value="2">Tạm dừng</option></select></label>
+        <label>企业类型 / Loại hình doanh nghiệp<div class="multi-select" id="corpTypeMulti"><button type="button" id="corpTypeToggle" class="multi-toggle" aria-expanded="false">Tất cả loại doanh nghiệp</button><div id="corpTypeOptions" class="multi-options hidden"></div></div></label>
+        <label>Số dòng tải<select name="pageSize"><option>50</option><option>100</option><option>200</option><option>500</option><option>1000</option><option>2000</option><option>3000</option></select></label>
+        <button class="primary" type="submit">Tìm dữ liệu</button>
+      </form>
+      <p class="hint">Kết quả tự cập nhật khi bạn nhập/chọn điều kiện. Các trường chữ được tự động chuyển sang tìm gần đúng <code>%từ khoá%</code> đúng như trang gốc.</p>
+    </section>
+    <section class="card results-card">
+      <div class="section-title result-head"><div><span>02</span><div><h2>Kết quả</h2><p id="summary">Chưa tải dữ liệu</p></div></div><div><button id="exportBtn" class="ghost">Xuất Excel (.xls)</button><button id="columnsBtn" class="ghost">Tuỳ chỉnh cột</button></div></div>
+      <div id="columnPanel" class="column-panel hidden"><p>Kéo để đổi thứ tự · bỏ chọn để ẩn cột</p><div id="columnList"></div></div>
+      <div class="livebar"><label>Lọc tức thời trong trang kết quả hiện tại<input id="liveFilter" placeholder="Ví dụ PH, TS 647, tên công ty..."></label><button id="clearLive" class="ghost">Xoá lọc</button></div>
+      <div id="message" class="message">Nhập điều kiện rồi bấm “Tìm dữ liệu”.</div>
+      <div class="table-wrap" id="tableWrap"><table><thead><tr id="tableHead"></tr></thead><tbody id="tableBody"></tbody></table></div>
+      <div class="pager"><button id="prevBtn" class="ghost">← Trang trước</button><span id="pageInfo">Trang 1</span><button id="nextBtn" class="ghost">Trang sau →</button></div>
+    </section>
+  </main>
+  <dialog id="detailDialog"><button class="close" aria-label="Đóng">×</button><p class="eyebrow">CHI TIẾT HỒ SƠ</p><h2 id="detailTitle"></h2><div id="detailGrid"></div></dialog>
+  <script src="app.js"></script>
+</body></html>

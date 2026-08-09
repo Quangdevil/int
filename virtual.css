@@ -1,0 +1,72 @@
+.data-row,
+.data-row td {
+  height: 72px;
+  max-height: 72px;
+}
+
+.cell-content {
+  display: -webkit-box;
+  max-height: 48px;
+  overflow: hidden;
+  white-space: pre-line;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.virtual-spacer,
+.virtual-spacer td {
+  background: transparent !important;
+}
+
+.multi-select {
+  position: relative;
+  margin-top: 6px;
+}
+
+.multi-toggle {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 34px 10px 11px;
+  overflow: hidden;
+  border: 1px solid #c9c7bf;
+  border-radius: 3px;
+  background: white;
+  color: #172326;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multi-toggle::after {
+  position: absolute;
+  right: 12px;
+  content: "▾";
+  color: #647074;
+}
+
+.multi-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  width: max(100%, 290px);
+  padding: 7px;
+  border: 1px solid #c9c7bf;
+  border-radius: 3px;
+  background: white;
+  box-shadow: 0 14px 34px rgba(23,35,38,.18);
+}
+
+.multi-options label {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 8px;
+  border-radius: 3px;
+  color: #172326;
+  cursor: pointer;
+}
+
+.multi-options label:hover { background: #eef4ef; }
+.multi-options input { width: auto; margin: 2px 0 0; }
