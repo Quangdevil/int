@@ -25,6 +25,15 @@
   -webkit-overflow-scrolling: touch;
 }
 
+.status-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.status-chips button,
+.status-chip { border: 1px solid #c9d4cf; border-radius: 999px; background: #f7faf8; color: #52615c; font-weight: 700; white-space: nowrap; }
+.status-chips button { padding: 7px 11px; font-size: 12px; }
+.status-chips button.active { border-color: #0d6b54; background: #0d6b54; color: white; }
+.status-chips button[data-status="1"]:not(.active), .status-chip.status-1 { border-color: #a9d7c6; background: #eaf7f1; color: #0d6b54; }
+.status-chips button[data-status="2"]:not(.active), .status-chip.status-2 { border-color: #e7c3ae; background: #fff1e8; color: #a34f20; }
+.status-chip { display: inline-block; padding: 4px 7px; font-size: 10px; line-height: 1.15; }
+
 .multi-select {
   position: relative;
   margin-top: 6px;
@@ -124,8 +133,9 @@ dialog#detailDialog { padding: 22px 28px 28px; }
   .cell-content{max-height:42px;-webkit-line-clamp:3}
   th[data-key="overseasOfficialRegNo"],td[data-key="overseasOfficialRegNo"]{width:27%}
   th[data-key="corpNameEn"],td[data-key="corpNameEn"]{width:34%}
-  th[data-key="chinaRegNo"],td[data-key="chinaRegNo"]{width:27%}
+  th[data-key="status"],td[data-key="status"]{width:27%;text-align:center}
   th[data-key="view"],td[data-key="view"]{width:12%;text-align:center}
-  td[data-key="overseasOfficialRegNo"],td[data-key="chinaRegNo"]{font-size:9px;overflow-wrap:anywhere}
+  td[data-key="overseasOfficialRegNo"]{font-size:9px;overflow-wrap:anywhere}
+  td[data-key="status"] .status-chip{max-width:100%;padding:4px 5px;font-size:8px;overflow:hidden;text-overflow:ellipsis}
   td[data-key="view"] .view{font-size:10px}
 }

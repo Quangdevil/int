@@ -28,12 +28,12 @@
     <section class="card results-card">
       <div class="section-title result-head"><div><span>02</span><div><h2>Kết quả</h2><p id="summary">Chưa tải dữ liệu</p></div></div><div><button id="exportBtn" class="ghost">Xuất Excel (.xlsx)</button><button id="columnsBtn" class="ghost">Tuỳ chỉnh cột</button></div></div>
       <div id="columnPanel" class="column-panel hidden"><p>Kéo để đổi thứ tự · bỏ chọn để ẩn cột</p><div id="columnList"></div></div>
-      <div class="livebar"><label>Lọc tức thời · ưu tiên mã nước ngoài và tên doanh nghiệp<input id="liveFilter" placeholder="Ví dụ PH, TS 647, tên công ty..."></label><button id="clearLive" class="ghost">Xoá lọc</button></div>
+      <div class="livebar"><label>Lọc tức thời · ưu tiên mã nước ngoài và tên doanh nghiệp<input id="liveFilter" placeholder="Ví dụ PH, TS 647, tên công ty..."></label><div class="status-chips" id="statusChips" aria-label="Lọc trạng thái"><button type="button" class="active" data-status="" aria-pressed="true">Tất cả</button><button type="button" data-status="1" aria-pressed="false">● Hoạt động</button><button type="button" data-status="2" aria-pressed="false">● Tạm dừng</button></div><button id="clearLive" class="ghost">Xoá lọc</button></div>
       <div id="message" class="message">Nhập điều kiện rồi bấm “Tìm dữ liệu”.</div>
       <div class="table-wrap" id="tableWrap"><table><thead><tr id="tableHead"></tr></thead><tbody id="tableBody"></tbody></table></div>
       <div class="pager"><button id="prevBtn" class="ghost">← Trang trước</button><span id="pageInfo">Trang 1</span><button id="nextBtn" class="ghost">Trang sau →</button></div>
     </section>
   </main>
   <dialog id="detailDialog"><div class="dialog-top"><p class="eyebrow">CHI TIẾT HỒ SƠ</p><div class="dialog-actions"><button id="shareDetail" type="button">↗ Chia sẻ</button><button id="closeDetail" type="button">Đóng</button></div></div><h2 id="detailTitle"></h2><div id="detailGrid"></div></dialog>
-  <script src="app.js?v=mobile-compact-9"></script>
+  <script src="app.js?v=status-chip-10"></script>
 </body></html>
