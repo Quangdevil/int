@@ -19,6 +19,12 @@
   background: transparent !important;
 }
 
+.table-wrap {
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 .multi-select {
   position: relative;
   margin-top: 6px;
