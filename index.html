@@ -13,7 +13,7 @@
     <section class="card search-card">
       <div class="section-title"><div><span>01</span><h2>Điều kiện tìm trên China Port</h2></div><button id="resetBtn" class="ghost">Đặt lại</button></div>
       <form id="searchForm">
-        <label>Quốc gia / vùng<select id="countryCode" name="countryCode"><option value="">Tất cả quốc gia</option></select></label>
+        <label>Quốc gia / vùng<div class="country-select" id="countrySelect"><input type="hidden" id="countryCode" name="countryCode"><button type="button" id="countryToggle" class="multi-toggle" aria-expanded="false">Tất cả quốc gia</button><div id="countryPanel" class="country-panel hidden"><input id="countryFilter" type="search" placeholder="Tìm mã, tên Anh hoặc Trung..." autocomplete="off"><div id="countryOptions" class="country-options"></div></div></div></label>
         <label>Mã đăng ký nước ngoài<input name="overseasOfficialRegNo" placeholder="Ví dụ: TS 647"></label>
         <label>Mã đăng ký Trung Quốc<input name="chinaRegNo" placeholder="Ví dụ: QVNM..."></label>
         <label>Tên doanh nghiệp (EN)<input name="corpNameEn" placeholder="Nhập một phần tên"></label>

@@ -70,3 +70,29 @@
 
 .multi-options label:hover { background: #eef4ef; }
 .multi-options input { width: auto; margin: 2px 0 0; }
+
+.country-select {
+  position: relative;
+  margin-top: 6px;
+}
+
+.country-panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  width: max(100%, 360px);
+  padding: 9px;
+  border: 1px solid #c9c7bf;
+  border-radius: 3px;
+  background: white;
+  box-shadow: 0 14px 34px rgba(23,35,38,.18);
+}
+
+.country-panel input { margin: 0 0 8px; }
+.country-options { max-height: 300px; overflow-y: auto; }
+.country-options button { display: block; width: 100%; padding: 8px; border-radius: 3px; background: white; color: #172326; text-align: left; font-weight: 500; }
+.country-options button:hover { background: #eef4ef; color: #0d604b; }
+.country-options p { margin: 8px; color: #647074; font-size: 12px; }
+
+@media(max-width:540px){.country-panel{width:min(88vw,360px)}}
