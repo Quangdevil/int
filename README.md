@@ -4,7 +4,7 @@ Web local tra cứu dữ liệu trực tiếp từ API công khai của China Po
 
 - Tải tối đa 3.000 dòng mỗi trang (server tự ghép song song các request 500 dòng của nguồn).
 - Bảng dùng hiển thị ảo để cuộn hàng nghìn dòng mà không dựng toàn bộ DOM cùng lúc.
-- Xuất `.xlsx` chuẩn theo dữ liệu đang lọc và thứ tự/ẩn hiện cột hiện tại.
+- Mobile chia sẻ `.xlsx` qua bảng native; desktop tải trực tiếp file `mvtmdg-YYYY-MM-DD.xlsx`, theo dữ liệu đang lọc và thứ tự/ẩn hiện cột hiện tại.
 
 ## Chạy
 
