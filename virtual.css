@@ -58,6 +58,10 @@
   box-shadow: 0 14px 34px rgba(23,35,38,.18);
 }
 
+#corpTypeList { max-height: 300px; overflow-y: auto; }
+.multi-actions { position: sticky; bottom: 0; padding: 8px 4px 2px; border-top: 1px solid #e1ded6; background: white; }
+.multi-actions .primary { width: 100%; padding: 10px 14px; }
+
 .multi-options label {
   display: flex;
   gap: 9px;
