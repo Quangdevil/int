@@ -16,23 +16,24 @@ function cell(row,key){
 }
 function setStatus(text,busy=false){$('#statusText').textContent=text;$('#dot').style.background=busy?'#e4a16f':'#79d2a9'}
 function saveColumns(){localStorage.setItem('chinaport-columns',JSON.stringify(columns))}
+function tableColumns(){if(innerWidth>540&&!isMobileDevice())return columns.filter(c=>c.visible);const keys=['overseasOfficialRegNo','corpNameEn','chinaRegNo','view'];return keys.map(key=>columns.find(column=>column.key===key)).filter(column=>column?.visible)}
 function renderColumns(){
   const list=$('#columnList');list.innerHTML='';
   columns.forEach((col,index)=>{const item=document.createElement('div');item.draggable=true;item.dataset.index=index;item.innerHTML=`<input type="checkbox" ${col.visible?'checked':''}> ${labels[col.key]}`;item.querySelector('input').onchange=e=>{col.visible=e.target.checked;saveColumns();renderTable()};item.ondragstart=e=>e.dataTransfer.setData('text/plain',index);item.ondragover=e=>e.preventDefault();item.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));const [moved]=columns.splice(from,1);columns.splice(index,0,moved);saveColumns();renderColumns();renderTable()};list.append(item)});
 }
 function renderTable(){
-  const active=columns.filter(c=>c.visible), head=$('#tableHead'),body=$('#tableBody');head.innerHTML='';body.innerHTML='';
-  active.forEach(c=>{const th=document.createElement('th');th.textContent=labels[c.key];head.append(th)});
+  const active=tableColumns(), head=$('#tableHead'),body=$('#tableBody');head.innerHTML='';body.innerHTML='';
+  active.forEach(c=>{const th=document.createElement('th');th.dataset.key=c.key;th.textContent=labels[c.key];head.append(th)});
   renderVirtualRows();
   $('#message').style.display=state.filtered.length?'none':'block';
   if(!state.filtered.length && state.rows.length)$('#message').textContent='Không có dòng nào khớp bộ lọc nhanh.';
 }
 function spacerRow(height,colspan){const tr=document.createElement('tr');tr.className='virtual-spacer';const td=document.createElement('td');td.colSpan=colspan;td.style.height=`${height}px`;td.style.padding='0';td.style.border='0';tr.append(td);return tr}
 function renderVirtualRows(){
-  const body=$('#tableBody'),wrap=$('#tableWrap'),active=columns.filter(c=>c.visible),left=wrap.scrollLeft;body.innerHTML='';if(!state.filtered.length)return;
+  const body=$('#tableBody'),wrap=$('#tableWrap'),active=tableColumns(),left=wrap.scrollLeft;body.innerHTML='';if(!state.filtered.length)return;
   const virtual=!isMobileDevice()&&state.filtered.length>300,start=virtual?Math.max(0,Math.floor(wrap.scrollTop/ROW_HEIGHT)-OVERSCAN):0,end=virtual?Math.min(state.filtered.length,start+WINDOW_ROWS+OVERSCAN*2):state.filtered.length;
   if(start)body.append(spacerRow(start*ROW_HEIGHT,active.length));
-  state.filtered.slice(start,end).forEach(row=>{const tr=document.createElement('tr');tr.className='data-row';active.forEach(c=>{const td=document.createElement('td');const content=document.createElement('div');content.className='cell-content';if(c.key==='view'){const b=document.createElement('button');b.className='view';b.textContent='Xem';b.onclick=()=>showDetail(row);content.append(b)}else{const value=cell(row,c.key)||'—';content.textContent=value;content.title=value;if(c.key.includes('RegNo'))td.className='code'}td.append(content);tr.append(td)});body.append(tr)});
+  state.filtered.slice(start,end).forEach(row=>{const tr=document.createElement('tr');tr.className='data-row';active.forEach(c=>{const td=document.createElement('td');td.dataset.key=c.key;const content=document.createElement('div');content.className='cell-content';if(c.key==='view'){const b=document.createElement('button');b.className='view';b.textContent='Xem';b.onclick=()=>showDetail(row);content.append(b)}else{const value=cell(row,c.key)||'—';content.textContent=value;content.title=value;if(c.key.includes('RegNo'))td.className='code'}td.append(content);tr.append(td)});body.append(tr)});
   if(end<state.filtered.length)body.append(spacerRow((state.filtered.length-end)*ROW_HEIGHT,active.length));
   wrap.scrollLeft=left;
 }

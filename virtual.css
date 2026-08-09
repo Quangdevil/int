@@ -114,3 +114,18 @@ dialog#detailDialog { padding: 22px 28px 28px; }
 .dialog-actions button:last-child { background: var(--green); border-color: var(--green); color: white; }
 
 @media(max-width:540px){dialog#detailDialog{width:calc(100vw - 32px);padding:18px}.dialog-top{top:-18px;margin:-4px 0 12px}.dialog-actions button{padding:6px 9px}}
+
+@media(max-width:540px){
+  .table-wrap{overflow-x:hidden}
+  table{width:100%;min-width:0;table-layout:fixed}
+  th,td{height:58px;max-height:58px;padding:6px 5px;font-size:10px;line-height:1.25;overflow:hidden}
+  th{font-size:9px;white-space:normal}
+  .data-row,.data-row td{height:58px;max-height:58px}
+  .cell-content{max-height:42px;-webkit-line-clamp:3}
+  th[data-key="overseasOfficialRegNo"],td[data-key="overseasOfficialRegNo"]{width:27%}
+  th[data-key="corpNameEn"],td[data-key="corpNameEn"]{width:34%}
+  th[data-key="chinaRegNo"],td[data-key="chinaRegNo"]{width:27%}
+  th[data-key="view"],td[data-key="view"]{width:12%;text-align:center}
+  td[data-key="overseasOfficialRegNo"],td[data-key="chinaRegNo"]{font-size:9px;overflow-wrap:anywhere}
+  td[data-key="view"] .view{font-size:10px}
+}
