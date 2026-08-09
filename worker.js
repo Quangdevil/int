@@ -1,8 +1,19 @@
 const REMOTE = 'https://scintl.chinaport.gov.cn/aprwebserver';
 const ALLOWED = new Set(['mode','countryCode','provinceCode','overseasOfficialRegNo','chinaRegNo','prodTypeCode','prodCategoryCode','prodName','regState','corpNameEn','corpNameMo','corpTypeCode']);
 const FUZZY = new Set(['overseasOfficialRegNo','chinaRegNo','prodName','corpNameEn','corpNameMo']);
+const WEB_ORIGINS = new Set(['https://vhqled.com', 'https://www.vhqled.com']);
 
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+function withCors(response, request) {
+  const origin = request.headers.get('origin');
+  if (!WEB_ORIGINS.has(origin)) return response;
+  const headers = new Headers(response.headers);
+  headers.set('access-control-allow-origin', origin);
+  headers.set('access-control-allow-methods', 'GET, POST, OPTIONS');
+  headers.set('access-control-allow-headers', 'Content-Type');
+  headers.set('vary', 'Origin');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 
 async function chinaPort(url, options = {}) {
   const response = await fetch(url, { ...options, headers: { accept: 'application/json', 'user-agent': 'INT/1.0', ...(options.headers || {}) } });
@@ -39,17 +50,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
-      if (url.pathname === '/api/search' && request.method === 'POST') return await search(request);
-      if (url.pathname === '/api/countries') return json(await chinaPort(`${REMOTE}/common/countryList`));
+      if (request.method === 'OPTIONS' && url.pathname.startsWith('/api/')) return withCors(new Response(null, { status: 204 }), request);
+      if (url.pathname === '/api/search' && request.method === 'POST') return withCors(await search(request), request);
+      if (url.pathname === '/api/countries') return withCors(json(await chinaPort(`${REMOTE}/common/countryList`)), request);
       if (url.pathname === '/api/params') {
         const level = ['type','category','corp'].includes(url.searchParams.get('level')) ? url.searchParams.get('level') : 'type';
         const code = url.searchParams.get('code') || '';
-        return json(await chinaPort(`${REMOTE}/common/prodParamList?level=${encodeURIComponent(level)}&code=${encodeURIComponent(code)}`));
+        return withCors(json(await chinaPort(`${REMOTE}/common/prodParamList?level=${encodeURIComponent(level)}&code=${encodeURIComponent(code)}`)), request);
       }
-      if (url.pathname.startsWith('/api/')) return json({ message: 'Không tìm thấy API' }, 404);
+      if (url.pathname.startsWith('/api/')) return withCors(json({ message: 'Không tìm thấy API' }, 404), request);
       return env.ASSETS.fetch(request);
     } catch (error) {
-      return json({ message: `Không thể lấy dữ liệu China Port: ${error.message}` }, 502);
+      return withCors(json({ message: `Không thể lấy dữ liệu China Port: ${error.message}` }, 502), request);
     }
   }
 };
