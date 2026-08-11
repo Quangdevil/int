@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "mkdir -p dist && cp index.html app.js styles.css virtual.css dist/",
+    "build": "mkdir -p dist && cp index.html app.js styles.css virtual.css cifer.html cifer.js cifer.css dist/",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {

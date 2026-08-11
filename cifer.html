@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>INT · Đăng ký thực phẩm</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cifer.css">
+</head>
+<body>
+  <header><div><p class="eyebrow">INT · DỮ LIỆU CHINA PORT</p><h1>Đăng ký nhà sản xuất thực phẩm</h1><p class="subtitle">Tra cứu hồ sơ CIFER của nhà sản xuất nước ngoài trên nguồn chính thức.</p><nav class="source-nav"><a href="/">Kiểm dịch</a><a class="active" href="/cifer.html">Đăng ký thực phẩm</a></nav></div><div class="status"><span id="dot"></span><b id="statusText">Sẵn sàng</b><small>ciferquery.singlewindow.cn</small></div></header>
+  <main>
+    <section class="card search-card">
+      <div class="section-title"><div><span>01</span><h2>Điều kiện tra cứu CIFER</h2></div><button id="resetBtn" class="ghost" type="button">Đặt lại</button></div>
+      <form id="searchForm" class="cifer-form">
+        <label>Nhóm sản phẩm<select name="registerType"><option value="3201" selected>冷冻水果 · Trái cây đông lạnh</option></select></label>
+        <label>Quốc gia<select name="country"><option value="VNM" selected>越南 · Việt Nam</option></select></label>
+        <label>Mã đăng ký Trung Quốc<input name="regCo" placeholder="Ví dụ: CVNM3201..."></label>
+        <label>Mã đăng ký tại Việt Nam<input name="orgNo" placeholder="Ví dụ: 2700224457"></label>
+        <label>Tên doanh nghiệp<input name="enterpriseName" placeholder="Nhập một phần tên doanh nghiệp"></label>
+        <label>Trạng thái<select name="status"><option value="ALL">Tất cả</option><option value="R">Có hiệu lực</option><option value="P">Tạm dừng nhập khẩu</option><option value="X">Đã hủy</option></select></label>
+        <label>Số dòng<select name="pageSize"><option>20</option><option selected>50</option><option>100</option><option>200</option></select></label>
+        <button class="primary" type="submit">Tìm hồ sơ</button>
+      </form>
+      <p class="hint">Mặc định: Việt Nam · 冷冻水果. Dữ liệu được đọc trực tiếp từ CIFER; INT không lưu hay sửa hồ sơ nguồn.</p>
+    </section>
+    <section class="card results-card">
+      <div class="section-title result-head"><div><span>02</span><div><h2>Kết quả đăng ký</h2><p id="summary">Chưa tải dữ liệu</p></div></div></div>
+      <div id="message" class="message">Nhập điều kiện rồi bấm “Tìm hồ sơ”.</div>
+      <div class="table-wrap cifer-table"><table><thead><tr><th>Nhóm sản phẩm</th><th>Mã Trung Quốc</th><th>Mã Việt Nam</th><th>Doanh nghiệp</th><th>Địa chỉ sản xuất</th><th>Hiệu lực</th><th>Trạng thái</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+      <div class="pager"><button id="prevBtn" class="ghost">← Trang trước</button><span id="pageInfo">Trang 1</span><button id="nextBtn" class="ghost">Trang sau →</button></div>
+    </section>
+  </main>
+  <dialog id="detailDialog"><div class="dialog-top"><p class="eyebrow">CHI TIẾT ĐĂNG KÝ CIFER</p><button id="closeDetail" type="button">Đóng</button></div><h2 id="detailTitle"></h2><div id="detailGrid" class="detail-grid"></div></dialog>
+  <script src="cifer.js?v=int-cifer-1"></script>
+</body>
+</html>
