@@ -65,7 +65,9 @@ function sm4Keys(key) {
   return words.slice(4).reverse();
 }
 function decryptCifer(encoded) {
-  const raw = Uint8Array.from(atob(encoded.trim()), char => char.charCodeAt(0));
+  const text = encoded.trim();
+  const encrypted = text.startsWith('"') ? JSON.parse(text) : text;
+  const raw = Uint8Array.from(atob(encrypted), char => char.charCodeAt(0));
   if (!raw.length || raw.length % 16) throw new Error('CIFER trả dữ liệu mã hóa không hợp lệ');
   const keys = sm4Keys(new TextEncoder().encode('95175385246alskd'));
   const output = new Uint8Array(raw.length);
